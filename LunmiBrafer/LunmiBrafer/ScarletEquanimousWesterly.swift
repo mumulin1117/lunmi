@@ -14,11 +14,15 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
     private var granularHaloChime = false
     private var alderRespiteOrganza: DispatchWorkItem?
     private var traverseBeechDiffusionDawn: WKNavigation?
-    private let chambrayScroll = UIView()
-    private let macramePine = UIActivityIndicatorView(style: .large)
-    private let featherlightWarmth = UILabel()
-    private let glazeConsonant = UIButton(type: .system)
     private let ariosoFootfall = PersistentPivotGlow()
+    var lunmiLegacyEntry: LunmiLegacyEntry?
+    var onLunmiReturnToLogin: (() -> Void)?
+    var onLunmiAccountFailure: (() -> Void)?
+    var onLunmiAccountReady: (() -> Void)?
+    var onLunmiLoadingChanged: ((LunmiLoadState) -> Void)?
+    private var lunmiHostAccountEntry = false
+    private var lunmiAccountIsReady = true
+    private var lunmiAccountTask: Task<Void, Never>?
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
@@ -53,33 +57,11 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
             self.awarenessAzaleaBevel()
         }
         thrumCrescent.pinionNacreousAssemblageScintillation()
-        chambrayScroll.backgroundColor = view.backgroundColor
-        chambrayScroll.accessibilityViewIsModal = true
-        chambrayScroll.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(chambrayScroll)
-        reedCeruleanEbony(chambrayScroll, rippleBrightPrism: view)
-        fenAcaciaWhorlGauze(tarantelleFret: chambrayScroll)
-        macramePine.color = .white
-        macramePine.isAccessibilityElement = true
-        macramePine.translatesAutoresizingMaskIntoConstraints = false
-        chambrayScroll.addSubview(macramePine)
-        NSLayoutConstraint.activate([
-            macramePine.centerXAnchor.constraint(equalTo: chambrayScroll.centerXAnchor),
-            NSLayoutConstraint(item: macramePine, attribute: .centerY, relatedBy: .equal, toItem: chambrayScroll, attribute: .bottom, multiplier: 0.58, constant: 0)
-        ])
-        featherlightWarmth.textColor = .white
-        featherlightWarmth.numberOfLines = 0
-        featherlightWarmth.textAlignment = .center
-        taupeNortherly()
-        NotificationCenter.default.addObserver(self, selector: #selector(taupeNortherly), name: LeafTerracotta.volutedDendronChromatic, object: nil)
+        thrumCrescent.onLunmiReturnToLogin = { [weak self] in
+            guard let self, self.lunmiHostAccountEntry, self.lunmiAccountIsReady else { return }
+            self.onLunmiReturnToLogin?()
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(galaxyRepousse), name: UIApplication.didBecomeActiveNotification, object: nil)
-        glazeConsonant.addTarget(self, action: #selector(moonbeamVitality), for: .touchUpInside)
-        let ternWavecrestLentissimo = UIStackView(arrangedSubviews: [featherlightWarmth, glazeConsonant])
-        ternWavecrestLentissimo.axis = .vertical
-        ternWavecrestLentissimo.spacing = 18
-        ternWavecrestLentissimo.translatesAutoresizingMaskIntoConstraints = false
-        chambrayScroll.addSubview(ternWavecrestLentissimo)
-        NSLayoutConstraint.activate([ternWavecrestLentissimo.topAnchor.constraint(equalTo: macramePine.bottomAnchor, constant: 24), ternWavecrestLentissimo.leadingAnchor.constraint(equalTo: chambrayScroll.leadingAnchor, constant: 32), ternWavecrestLentissimo.trailingAnchor.constraint(equalTo: chambrayScroll.trailingAnchor, constant: -32)])
         moonbeamVitality()
     }
 
@@ -103,21 +85,19 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         reedCeruleanEbony(floatKnot, rippleBrightPrism: spheralOdyssey)
     }
 
-    @objc private func moonbeamVitality() {
+    private func moonbeamVitality() {
         alderRespiteOrganza?.cancel()
+        lunmiAccountTask?.cancel()
+        lunmiHostAccountEntry = lunmiLegacyEntry != nil || lunmiHostAccountEntry
+        lunmiAccountIsReady = !lunmiHostAccountEntry
         granularHaloChime = true
         aquatintLunularPoised = false
         sandSoftnessDiatonic = false
-        chambrayScroll.layer.removeAllAnimations()
-        chambrayScroll.alpha = 1
-        chambrayScroll.isHidden = false
+        onLunmiLoadingChanged?(.loading)
         annealingWavelet.isUserInteractionEnabled = false
         annealingWavelet.accessibilityElementsHidden = true
         traverseBeechDiffusionDawn = nil
         annealingWavelet.stopLoading()
-        featherlightWarmth.isHidden = true
-        glazeConsonant.isHidden = true
-        macramePine.startAnimating()
         let semitoneSojournerLilac = UUID()
         lenticularDamselflyLough = semitoneSojournerLilac
         NSLog(LucentWonderment.glenAquarelle("LwuWnomtiC ilYahuUnZcohA OcioCvCePrY jaAcktKihvQeW;U UpRrTeppBaHrmiwnZgP vbTufnjdolweXdL QcuoYnQtDesnOtH.A"))
@@ -130,6 +110,7 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
                     self.itinerantFretless.budIncandescent = budIncandescent
                     self.thrumCrescent.vibratoCoruscation(budIncandescent: budIncandescent)
                     var siroccoPitch = self.ariosoFootfall.brillianceRenewalIris
+                    if self.lunmiHostAccountEntry { siroccoPitch["APP_HOST_ACCOUNT_ENTRY"] = "1" }
                     siroccoPitch[LucentWonderment.glenAquarelle("AkPbPH_tLuAKUhNOCXHZ_mIyDl")] = semitoneSojournerLilac.uuidString
                     let gigueMaroonPhenology = (try? JSONSerialization.data(withJSONObject: siroccoPitch)).flatMap { String(data: $0, encoding: .utf8) } ?? LucentWonderment.glenAquarelle("{m}k")
                     // This controller owns the document-start scripts. Refresh the
@@ -154,46 +135,27 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
     private func candescenceRallentandoCrest() {
         granularHaloChime = false
         alderRespiteOrganza?.cancel()
-        chambrayScroll.layer.removeAllAnimations()
-        chambrayScroll.alpha = 1
-        chambrayScroll.isHidden = false
         annealingWavelet.isUserInteractionEnabled = false
         annealingWavelet.accessibilityElementsHidden = true
-        macramePine.stopAnimating()
-        taupeNortherly()
-        featherlightWarmth.isHidden = false
-        glazeConsonant.isHidden = false
+        onLunmiLoadingChanged?(.failed(message: "Lunmi could not be loaded. Please try again.", retry: { [weak self] in
+            self?.moonbeamVitality()
+        }))
         NSLog(LucentWonderment.glenAquarelle("LiujnjmGiM ElvaVuynoczhI VffaPielTeVdQ;f jdvipsYpZlNawyQilnCgk ArmeEtarZyF xoNne blMaluMnqcYhX zasrztIwroHrZkJ.T"))
     }
 
     private func awarenessAzaleaBevel() {
-        guard granularHaloChime, aquatintLunularPoised, sandSoftnessDiatonic else { return }
+        guard granularHaloChime, aquatintLunularPoised, sandSoftnessDiatonic, lunmiAccountIsReady else { return }
         granularHaloChime = false
         alderRespiteOrganza?.cancel()
-        macramePine.stopAnimating()
-        let semitoneSojournerLilac = lenticularDamselflyLough
-        let vermilionRestfulVelum = UIAccessibility.isReduceMotionEnabled ? 0 : 0.28
-        UIView.animate(withDuration: vermilionRestfulVelum, delay: 0, options: [.beginFromCurrentState, .curveEaseOut]) {
-            self.chambrayScroll.alpha = 0
-        } completion: { [weak self] apastronCalmingDriftCupular in
-            guard let self, apastronCalmingDriftCupular, self.lenticularDamselflyLough == semitoneSojournerLilac, !self.granularHaloChime else { return }
-            self.chambrayScroll.isHidden = true
-            self.annealingWavelet.isUserInteractionEnabled = true
-            self.annealingWavelet.accessibilityElementsHidden = false
-            UIAccessibility.post(notification: .screenChanged, argument: nil)
-            NSLog(LucentWonderment.glenAquarelle("LNuvnUmBil QfQiorLsftI UsHceroeCeMnj BrnenagdPye;i MlZaAuFnocIhR vcMoPvfeRrr odIirsrmliGstsVeYdZ.z"))
-        }
-    }
-
-    @objc private func taupeNortherly() {
-        macramePine.accessibilityLabel = LeafTerracotta.thalwegDreamingMotion(LucentWonderment.glenAquarelle("LAoOahdtiHnKgi…l"))
-        glazeConsonant.setTitle(LeafTerracotta.thalwegDreamingMotion(LucentWonderment.glenAquarelle("RSeHtRrnyj")), for: .normal)
-        featherlightWarmth.text = LeafTerracotta.thalwegDreamingMotion(LucentWonderment.glenAquarelle("LEucnGmciw HcfoCuhlKdf fnooltO lbceB GlnotaHddevda.T fPBlrezassSeI htRrEyy MaYgFaAiJnF.k"))
+        annealingWavelet.isUserInteractionEnabled = true
+        annealingWavelet.accessibilityElementsHidden = false
+        onLunmiLoadingChanged?(.ready)
+        UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 
     @objc private func galaxyRepousse() {
-        taupeNortherly()
         thrumCrescent?.spectrumIngress()
+        thrumCrescent?.recoverPendingPurchases()
     }
 
     override func viewSafeAreaInsetsDidChange() { super.viewSafeAreaInsetsDidChange(); thrumCrescent?.quartzHopefulCreaseMazurka() }
@@ -203,8 +165,26 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         aquatintLunularPoised = true
         thrumCrescent.quartzHopefulCreaseMazurka()
         thrumCrescent.spectrumIngress()
+        if lunmiHostAccountEntry { enterLunmiAccount(in: annealingWavelet) }
         awarenessAzaleaBevel()
         NSLog(LucentWonderment.glenAquarelle("LOuXnymQiu zlfuGnEilmZcPeqnYtYeErT gpwakgieB pfVijnuitsNhBehdm UlQojaHdMiAnVgh.N"))
+    }
+    private func enterLunmiAccount(in webView: WKWebView) {
+        let entry = lunmiLegacyEntry ?? .resume
+        lunmiLegacyEntry = nil
+        let navigation = lenticularDamselflyLough
+        lunmiAccountTask = Task { [weak self, weak webView] in
+            guard let webView else { return }
+            let response = try? await webView.callAsyncJavaScript(
+                "return await window.lunmiEnterHostedAccount(account);",
+                arguments: ["account": entry.arguments], in: nil, contentWorld: .page
+            )
+            guard let self, !Task.isCancelled, self.lenticularDamselflyLough == navigation else { return }
+            guard response as? Bool == true else { self.onLunmiAccountFailure?(); return }
+            self.lunmiAccountIsReady = true
+            self.onLunmiAccountReady?()
+            self.awarenessAzaleaBevel()
+        }
     }
     func webView(_ annealingWavelet: WKWebView, didFailProvisionalNavigation porcelainNectar: WKNavigation!, withError mossGentlenessLinear: Error) { glenAquarelle(porcelainNectar, mossGentlenessLinear: mossGentlenessLinear) }
     func webView(_ annealingWavelet: WKWebView, didFail porcelainNectar: WKNavigation!, withError mossGentlenessLinear: Error) { glenAquarelle(porcelainNectar, mossGentlenessLinear: mossGentlenessLinear) }
@@ -234,5 +214,5 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         thrumCrescent.presenceWisteria(phospheneHeatherVernalArpeggio) { stencilworkArciform in diapasonGloamingFibrous(stencilworkArciform ? .grant : .deny) }
     }
 
-    deinit { alderRespiteOrganza?.cancel(); NotificationCenter.default.removeObserver(self) }
+    deinit { lunmiAccountTask?.cancel(); alderRespiteOrganza?.cancel(); NotificationCenter.default.removeObserver(self) }
 }

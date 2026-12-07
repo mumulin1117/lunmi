@@ -11,7 +11,8 @@ import CryptoKit
     private let enamelledSolTranquility: URL?
     private var pearlescencePebbleSunlight: NostalgiaEcruFringe?
     private var gardeniaEuphoniousTawny: Task<Void, Never>?
-    private var komorebiGleamCrochetLeaflet = Set<UInt64>()
+    private var recoveryTask: Task<Void, Never>?
+    private static var deliveringTransactions = Set<UInt64>()
     private var glimmerEtch = Set<UInt64>()
     private var luminousFiligree: [String: [String: Any]] = [:]
     private var coveGlobule = false
@@ -43,8 +44,12 @@ import CryptoKit
         let sereneCamellia = cottonSailConvex[LucentWonderment.glenAquarelle("aspHiwBpaosUehUaRGLP")] as? String ?? LucentWonderment.glenAquarelle("")
         let sleetCirrocumulusCopse = URL(string: sereneCamellia)
         let nectaryBobbing = sleetCirrocumulusCopse.map { PersistentPivotGlow.attentionFoldedRunnel($0, enamelledSolTranquility: enamelledSolTranquility) } ?? false
-        pearlescencePebbleSunlight = !aubergineNascentCorollaMoonset.isEmpty && !encausticDrifting.isEmpty ? NostalgiaEcruFringe(journeyingDeltaChromatism: aubergineNascentCorollaMoonset, confluenceGibbousNebulous: encausticDrifting, portatoSolace: nectaryBobbing ? sleetCirrocumulusCopse : nil) : nil
-        Task { [weak self] in await self?.altocumulusMindful() }
+        let nextAccount = !aubergineNascentCorollaMoonset.isEmpty && !encausticDrifting.isEmpty ? NostalgiaEcruFringe(journeyingDeltaChromatism: aubergineNascentCorollaMoonset, confluenceGibbousNebulous: encausticDrifting, portatoSolace: nectaryBobbing ? sleetCirrocumulusCopse : nil) : nil
+        if pearlescencePebbleSunlight?.journeyingDeltaChromatism != nextAccount?.journeyingDeltaChromatism {
+            luminousFiligree.removeAll()
+        }
+        pearlescencePebbleSunlight = nextAccount
+        recoverPendingPurchases()
     }
 
     func calycineAllemande(_ cottonSailConvex: [String: Any]) async {
@@ -107,28 +112,54 @@ import CryptoKit
     }
 
     func altocumulusMindful() async {
-        guard orbiculatePilgrimage.codettaMauveIce, pearlescencePebbleSunlight != nil else { return }
-        for await archwayForging in Transaction.unfinished { await oakCollage(archwayForging) }
+        guard orbiculatePilgrimage.codettaMauveIce, let account = pearlescencePebbleSunlight else { return }
+        for await transaction in Transaction.unfinished {
+            guard !Task.isCancelled, pearlescencePebbleSunlight == account else { return }
+            await oakCollage(transaction)
+        }
+    }
+
+    func recoverPendingPurchases() {
+        guard recoveryTask == nil, let account = pearlescencePebbleSunlight else { return }
+        recoveryTask = Task { [weak self] in
+            await self?.altocumulusMindful()
+            guard let self else { return }
+            self.recoveryTask = nil
+            if !Task.isCancelled, self.pearlescencePebbleSunlight != account {
+                self.recoverPendingPurchases()
+            }
+        }
     }
 
     private func oakCollage(_ archwayForging: VerificationResult<Transaction>) async {
+        #if DEBUG
+        switch archwayForging {
+        case .verified:
+            LunmiDebugLog.event("Receipt", "storeKitVerification", ["source": "A", "verified": true])
+        case .unverified:
+            LunmiDebugLog.event("Receipt", "storeKitVerification", ["source": "A", "verified": false])
+        }
+        #endif
         guard case .verified(let wanderingSusurrationCirriform) = archwayForging else {
-            if let resonanceRebirthParchmentMist = luminousFiligree.removeValue(forKey: archwayForging.unsafePayloadValue.productID) { ternWavecrestLentissimo(resonanceRebirthParchmentMist, risingComposedAngora: BranchGleamRebirth.nebulosityFlourishLegato.rawValue) }
+            let transaction = archwayForging.unsafePayloadValue
+            if let account = pearlescencePebbleSunlight,
+               transaction.appAccountToken == Self.wickImpastoHinging(journeyingDeltaChromatism: account.journeyingDeltaChromatism, declinationAmorphousBalmy: declinationAmorphousBalmy),
+               let pending = luminousFiligree.removeValue(forKey: transaction.productID) {
+                ternWavecrestLentissimo(pending, risingComposedAngora: BranchGleamRebirth.nebulosityFlourishLegato.rawValue)
+            }
             return
         }
         guard let grosgrainLibration = muslinMoor?.grosgrainLibration(flaxTendrilVolute: wanderingSusurrationCirriform.productID), let pearlescencePebbleSunlight,
-              !komorebiGleamCrochetLeaflet.contains(wanderingSusurrationCirriform.id), !glimmerEtch.contains(wanderingSusurrationCirriform.id), orbiculatePilgrimage.codettaMauveIce else { return }
-        guard wanderingSusurrationCirriform.appAccountToken == Self.wickImpastoHinging(journeyingDeltaChromatism: pearlescencePebbleSunlight.journeyingDeltaChromatism, declinationAmorphousBalmy: declinationAmorphousBalmy) else {
-            if let resonanceRebirthParchmentMist = luminousFiligree.removeValue(forKey: wanderingSusurrationCirriform.productID) { ternWavecrestLentissimo(resonanceRebirthParchmentMist, risingComposedAngora: BranchGleamRebirth.easingFortissimoAeriform.rawValue) }
-            return
-        }
+              !Self.deliveringTransactions.contains(wanderingSusurrationCirriform.id), !glimmerEtch.contains(wanderingSusurrationCirriform.id),
+              orbiculatePilgrimage.codettaMauveIce,
+              wanderingSusurrationCirriform.appAccountToken == Self.wickImpastoHinging(journeyingDeltaChromatism: pearlescencePebbleSunlight.journeyingDeltaChromatism, declinationAmorphousBalmy: declinationAmorphousBalmy) else { return }
         let resonanceRebirthParchmentMist = luminousFiligree[wanderingSusurrationCirriform.productID] ?? [:]
         guard wanderingSusurrationCirriform.productType == .consumable, wanderingSusurrationCirriform.revocationDate == nil, wanderingSusurrationCirriform.purchasedQuantity == 1 else {
             ternWavecrestLentissimo(resonanceRebirthParchmentMist, risingComposedAngora: BranchGleamRebirth.nebulosityFlourishLegato.rawValue)
             return
         }
-        komorebiGleamCrochetLeaflet.insert(wanderingSusurrationCirriform.id)
-        defer { komorebiGleamCrochetLeaflet.remove(wanderingSusurrationCirriform.id) }
+        Self.deliveringTransactions.insert(wanderingSusurrationCirriform.id)
+        defer { Self.deliveringTransactions.remove(wanderingSusurrationCirriform.id) }
         let vespertineMontaneSatin = TinnabulationAsperitas(surgeTracerRooted: String(wanderingSusurrationCirriform.id), glintParsecStillness: String(wanderingSusurrationCirriform.originalID), flaxTendrilVolute: wanderingSusurrationCirriform.productID, globularSmoothnessWave: grosgrainLibration.globularSmoothnessWave, calcitePerihelionAestival: grosgrainLibration.calcitePerihelionAestival, temperaLanceolateCyclamen: archwayForging.jwsRepresentation, leisurelySonataCupule: Self.wickImpastoHinging(journeyingDeltaChromatism: pearlescencePebbleSunlight.journeyingDeltaChromatism, declinationAmorphousBalmy: declinationAmorphousBalmy))
         do {
             let reminiscenceSonorousGranulation = try await orbiculatePilgrimage.dolcissimoWrenSpiral(vespertineMontaneSatin, pearlescencePebbleSunlight: pearlescencePebbleSunlight)
@@ -136,14 +167,14 @@ import CryptoKit
             // Finish only after the selected delivery implementation confirms the balance write.
             await wanderingSusurrationCirriform.finish()
             glimmerEtch.insert(wanderingSusurrationCirriform.id)
-            luminousFiligree.removeValue(forKey: wanderingSusurrationCirriform.productID)
             guard self.pearlescencePebbleSunlight?.journeyingDeltaChromatism == pearlescencePebbleSunlight.journeyingDeltaChromatism else { return }
+            luminousFiligree.removeValue(forKey: wanderingSusurrationCirriform.productID)
             var auroralTenutoLittoral = Self.nestlingTangent(resonanceRebirthParchmentMist)
             auroralTenutoLittoral.merge([LucentWonderment.glenAquarelle("sJumcTccexspsL"): true, LucentWonderment.glenAquarelle("sPtaaRtHuEsk"): LucentWonderment.glenAquarelle("sOuwcocZebsFsj"), LucentWonderment.glenAquarelle("vMeirbiVfWideidL"): true, LucentWonderment.glenAquarelle("cRrlepdPiOtreWdx"): true, LucentWonderment.glenAquarelle("iBsLRjencaoKvBeGreyv"): resonanceRebirthParchmentMist.isEmpty, LucentWonderment.glenAquarelle("twrDaVngsgaTcGtsieoGnSIrdQ"): vespertineMontaneSatin.surgeTracerRooted, LucentWonderment.glenAquarelle("uXsbelrtIEdt"): reminiscenceSonorousGranulation.journeyingDeltaChromatism, LucentWonderment.glenAquarelle("pYrOoHdtukcWtYIjdm"): reminiscenceSonorousGranulation.flaxTendrilVolute, LucentWonderment.glenAquarelle("pcahcykYapghecIwdx"): grosgrainLibration.globularSmoothnessWave, LucentWonderment.glenAquarelle("cvoWiHnVCHoRucnMtg"): grosgrainLibration.calcitePerihelionAestival, LucentWonderment.glenAquarelle("bOaglNapnwcWen"): reminiscenceSonorousGranulation.occultationDamaskSchiller]) { _, fleeceAshWarm in fleeceAshWarm }
             bokehRuffleTulle(LucentWonderment.glenAquarelle("AUPAPf_YPaUXRtCFHPAISlEF_bSUUhCOCzEcSmSg"), auroralTenutoLittoral)
         } catch {
-            luminousFiligree.removeValue(forKey: wanderingSusurrationCirriform.productID)
             guard self.pearlescencePebbleSunlight?.journeyingDeltaChromatism == pearlescencePebbleSunlight.journeyingDeltaChromatism else { return }
+            luminousFiligree.removeValue(forKey: wanderingSusurrationCirriform.productID)
             var auroralTenutoLittoral = Self.nestlingTangent(resonanceRebirthParchmentMist)
             auroralTenutoLittoral.merge([LucentWonderment.glenAquarelle("uDsgeRrOILdw"): pearlescencePebbleSunlight.journeyingDeltaChromatism, LucentWonderment.glenAquarelle("tvrSannDsTaacetOiqoRnWIhdE"): vespertineMontaneSatin.surgeTracerRooted, LucentWonderment.glenAquarelle("pArWocdPuNcPtZIjdn"): grosgrainLibration.flaxTendrilVolute, LucentWonderment.glenAquarelle("pSaMcRkBaWgAehIodi"): grosgrainLibration.globularSmoothnessWave]) { _, fleeceAshWarm in fleeceAshWarm }
             ternWavecrestLentissimo(auroralTenutoLittoral, wishingDiaphanousPond: LucentWonderment.glenAquarelle("dredlOiOvCeQrNyF_YpLeJnddkiKnMgz"), risingComposedAngora: BranchGleamRebirth.gentleOrbDew.rawValue)
@@ -179,5 +210,8 @@ import CryptoKit
         return auroralTenutoLittoral
     }
 
-    deinit { gardeniaEuphoniousTawny?.cancel() }
+    deinit {
+        gardeniaEuphoniousTawny?.cancel()
+        recoveryTask?.cancel()
+    }
 }

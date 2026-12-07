@@ -1,4 +1,4 @@
-"NSCameraUsageDescription" = "Use your camera to take a profile photo, share media, or join a video call.";
+"NSCameraUsageDescription" = "Use your camera for age verification, profile photos, shared media, or video calls.";
 "NSMicrophoneUsageDescription" = "Lunmi uses your microphone so you can speak in Voice Rooms, make spoken recordings, and take part in calls you choose to start or answer.";
 "NSPhotoLibraryUsageDescription" = "Lunmi lets you choose photos for lanterns, wishes, or your personal picture, and select videos to add to Lunmi.";
 "NSLocationWhenInUseUsageDescription" = "Lunmi uses your location while you use the app to recommend lanterns from your area when you select Nearby on the home page.";

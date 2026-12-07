@@ -16,15 +16,12 @@
       />
     </view>
   </view>
-  <LoginRedirectLoading v-if="is_login_redirect_loading" />
 </template>
 
 <script setup>
 import { onMounted, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import theme from '@/config/theme.json'
-import LoginRedirectLoading from '@/components/LoginRedirectLoading.vue'
-import { is_login_redirect_loading } from '@/utils/routeGuard'
 import { replace_route } from '@/utils/routeTransition'
 import { schedule_configured_incoming_call } from '@/utils/incomingCallScheduler'
 

@@ -1,4 +1,4 @@
-"NSCameraUsageDescription" = "プロフィール写真の撮影、メディアの共有、ビデオ通話にカメラを使用します。";
+"NSCameraUsageDescription" = "年齢確認、プロフィール写真の撮影、メディアの共有、ビデオ通話にカメラを使用します。";
 "NSMicrophoneUsageDescription" = "ボイスルームでの発言、音声の録音、ご自身が発信または応答する通話にマイクを使用します。";
 "NSPhotoLibraryUsageDescription" = "ランタンや願いに添える写真、ご自身の表示写真、Lunmiに追加する動画をフォトライブラリから選択します。";
 "NSLocationWhenInUseUsageDescription" = "ホーム画面で「近く」を選択した際に、アプリの使用中の位置情報を利用して、お近くのランタンをすくう候補としておすすめします。";

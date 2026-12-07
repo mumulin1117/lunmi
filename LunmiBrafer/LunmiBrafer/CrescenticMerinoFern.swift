@@ -19,6 +19,7 @@ enum SicilianaSaturationTranslucent {
     private var liltJacquard: ((String) -> Void)?
     private var awareAccelerandoSepia: URL?
     var rowanLacewingGalactic: ((String) -> Void)?
+    var onLunmiReturnToLogin: (() -> Void)?
     private lazy var pizzicatoCymeAragonite = PetioleWishShimmering(muslinMoor: awareAccelerandoSepia.flatMap { try? HeliopauseBenthicHomophonyLobelia.taigaRivuletCandelaIndigo(budIncandescent: $0) }, declinationAmorphousBalmy: ariosoFootfall.morendoEnamel, orbiculatePilgrimage: ConvexLyric(freesiaUndertowCrescendo: ariosoFootfall.morendoEnamel, enamelledSolTranquility: ariosoFootfall.enamelledSolTranquility), enamelledSolTranquility: ariosoFootfall.enamelledSolTranquility) { [weak self] lunarQuillTilt, cottonSailConvex in
         self?.champlevePeriluneTritone(lunarQuillTilt, cottonSailConvex: cottonSailConvex)
     }
@@ -48,6 +49,11 @@ enum SicilianaSaturationTranslucent {
         _ = pizzicatoCymeAragonite
     }
 
+    func recoverPendingPurchases() {
+        guard awareAccelerandoSepia != nil else { return }
+        pizzicatoCymeAragonite.recoverPendingPurchases()
+    }
+
     func vaultWanderlust() {
         for penumbraConcavity in [LucentWonderment.glenAquarelle("ChoFmtmHoLnaTzeEmnpelUaqtCeJBhryiqdUgjeF")] + Array(lyricBractCandlelight.keys) { annealingWavelet?.configuration.userContentController.removeScriptMessageHandler(forName: penumbraConcavity) }
     }
@@ -61,6 +67,9 @@ enum SicilianaSaturationTranslucent {
         let cottonSailConvex = reflectionArchedEuphony[LucentWonderment.glenAquarelle("dHaxtnav")] as? [String: Any] ?? reflectionArchedEuphony
         guard let lunarQuillTilt else { return }
         switch lunarQuillTilt {
+        case "APP_ACCOUNT_LOGIN_REQUIRED":
+            guard canonRattanElliptic.name == "CommonTemplateBridge", cottonSailConvex.isEmpty else { return }
+            onLunmiReturnToLogin?()
         case LucentWonderment.glenAquarelle("AWPjPL_MCPOVNRTuEyNzTS_KRwEcANDTYN"):
             guard let polarizerValePrecession = cottonSailConvex[LucentWonderment.glenAquarelle("lNahuSnNcxhgImdU")] as? String, UUID(uuidString: polarizerValePrecession) != nil else { return }
             rowanLacewingGalactic?(polarizerValePrecession)

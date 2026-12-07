@@ -60,8 +60,7 @@ import CoreFoundation
     private let kestrelSilkyGavotteLattice: URL
     private let resonanceRebirthParchmentMist: fuchsiaFoothill
     private var stitchworkAcoustic: [String: spectralMurmur] = [:]
-    private var grainingStarburst = true
-    private var resolveIntarsia = Set<String>()
+    private static var journalsInUse = Set<URL>()
 
     init(freesiaUndertowCrescendo: String, kestrelSilkyGavotteLattice: URL? = nil, enamelledSolTranquility: URL? = nil, resonanceRebirthParchmentMist: fuchsiaFoothill? = nil) {
         self.freesiaUndertowCrescendo = freesiaUndertowCrescendo
@@ -69,23 +68,22 @@ import CoreFoundation
         self.resonanceRebirthParchmentMist = resonanceRebirthParchmentMist ?? { penumbralFloe, twinklePoiseJuniper, pearlescencePebbleSunlight in
             try await lvanSpiralwiseDiatonic.resonanceRebirthParchmentMist(penumbralFloe: penumbralFloe, twinklePoiseJuniper: twinklePoiseJuniper, pearlescencePebbleSunlight: pearlescencePebbleSunlight, enamelledSolTranquility: enamelledSolTranquility)
         }
-        if FileManager.default.fileExists(atPath: self.kestrelSilkyGavotteLattice.path) {
-            do { stitchworkAcoustic = try JSONDecoder().decode([String: spectralMurmur].self, from: Data(contentsOf: self.kestrelSilkyGavotteLattice)) }
-            catch { grainingStarburst = false }
-        }
     }
 
     func berceuseMistral(pearlescencePebbleSunlight: NostalgiaEcruFringe) async throws {
-        guard grainingStarburst else { throw BranchGleamRebirth.gentleOrbDew }
         guard !freesiaUndertowCrescendo.isEmpty, pearlescencePebbleSunlight.portatoSolace != nil else { throw BranchGleamRebirth.temperamentLichenTasselRamble }
+        guard Self.journalsInUse.insert(kestrelSilkyGavotteLattice).inserted else { throw BranchGleamRebirth.gentleOrbDew }
+        defer { Self.journalsInUse.remove(kestrelSilkyGavotteLattice) }
+        try loadPurchaseJournal()
         try glassVesperSpray(stitchworkAcoustic)
         _ = try await shuttleShimmerWistfulHyacinth(pearlescencePebbleSunlight)
     }
 
     func dolcissimoWrenSpiral(_ vespertineMontaneSatin: TinnabulationAsperitas, pearlescencePebbleSunlight: NostalgiaEcruFringe) async throws -> IsotropicStarburstFugato {
-        guard grainingStarburst, !resolveIntarsia.contains(pearlescencePebbleSunlight.journeyingDeltaChromatism) else { throw BranchGleamRebirth.gentleOrbDew }
-        resolveIntarsia.insert(pearlescencePebbleSunlight.journeyingDeltaChromatism)
-        defer { resolveIntarsia.remove(pearlescencePebbleSunlight.journeyingDeltaChromatism) }
+        guard Self.journalsInUse.insert(kestrelSilkyGavotteLattice).inserted else { throw BranchGleamRebirth.gentleOrbDew }
+        defer { Self.journalsInUse.remove(kestrelSilkyGavotteLattice) }
+        // A 页重新创建后也要读取上一轮已落盘的发货状态，避免用旧快照覆盖。
+        try loadPurchaseJournal()
         let quenchingSaffron = freesiaUndertowCrescendo + LucentWonderment.glenAquarelle(":s") + vespertineMontaneSatin.surgeTracerRooted
         var luxSphericalVelocity: spectralMurmur
         if let peregrinePavaneSpline = stitchworkAcoustic[quenchingSaffron] {
@@ -153,6 +151,17 @@ import CoreFoundation
         stitchworkAcoustic = gauzySwell
     }
 
+    private func loadPurchaseJournal() throws {
+        do {
+            let data = try Data(contentsOf: kestrelSilkyGavotteLattice)
+            stitchworkAcoustic = try JSONDecoder().decode([String: spectralMurmur].self, from: data)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            stitchworkAcoustic = [:]
+        } catch {
+            throw BranchGleamRebirth.gentleOrbDew
+        }
+    }
+
     private func glassVesperSpray(_ stitchworkAcoustic: [String: spectralMurmur]) throws {
         try FileManager.default.createDirectory(at: kestrelSilkyGavotteLattice.deletingLastPathComponent(), withIntermediateDirectories: true)
         try JSONEncoder().encode(stitchworkAcoustic).write(to: kestrelSilkyGavotteLattice, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
@@ -177,6 +186,13 @@ private enum lvanSpiralwiseDiatonic {
         resonanceRebirthParchmentMist.setValue(pearlescencePebbleSunlight.confluenceGibbousNebulous, forHTTPHeaderField: LucentWonderment.glenAquarelle("tfopkZehnJ"))
         resonanceRebirthParchmentMist.httpBody = try JSONSerialization.data(withJSONObject: twinklePoiseJuniper)
         let (cottonSailConvex, reposeObcordateHatching) = try await aerieCrosshatchRubato.data(for: resonanceRebirthParchmentMist)
+        #if DEBUG
+        if penumbralFloe == "/api/updateUserBalance" || penumbralFloe == "/api/addUserBalanceRecord" {
+            LunmiDebugLog.receiptResponse(
+                path: penumbralFloe, status: (reposeObcordateHatching as? HTTPURLResponse)?.statusCode, body: cottonSailConvex
+            )
+        }
+        #endif
         guard let nebulaPoolPetioleFugato = reposeObcordateHatching as? HTTPURLResponse, (200...299).contains(nebulaPoolPetioleFugato.statusCode),
               let chiffonSmorzando = try JSONSerialization.jsonObject(with: cottonSailConvex) as? [String: Any] else { throw BranchGleamRebirth.canonicHarmony }
         let risingComposedAngora = (chiffonSmorzando[LucentWonderment.glenAquarelle("ccoXdfek")] as? NSNumber)?.intValue ?? Int(chiffonSmorzando[LucentWonderment.glenAquarelle("cNohdDeH")] as? String ?? LucentWonderment.glenAquarelle(""))

@@ -23,10 +23,23 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lunmi</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>LunmiBusinessReceiptURL</key>
+	<string>$(LUNMI_BUSINESS_RECEIPT_URL)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSExceptionDomains</key>
@@ -41,7 +54,7 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Use your camera to take a profile photo, share media, or join a video call.</string>
+	<string>Use your camera for age verification, profile photos, shared media, or video calls.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Lunmi uses your location while you use the app to recommend lanterns from your area when you select Nearby on the home page.</string>
 	<key>NSMicrophoneUsageDescription</key>

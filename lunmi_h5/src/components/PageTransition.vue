@@ -2,7 +2,6 @@
   <transition :name="route_transition_name" :duration="route_transition_duration" appear @after-leave="complete_route_leave">
     <view ref="page_root" v-show="is_page_visible" v-bind="page_attrs">
       <slot />
-      <LoginRedirectLoading v-if="is_login_redirect_loading" />
     </view>
   </transition>
 </template>
@@ -16,8 +15,6 @@ import {
   ROUTE_TRANSITION_DURATION,
   ROUTE_TRANSITION_VARIANT
 } from '@/utils/routeTransition'
-import LoginRedirectLoading from '@/components/LoginRedirectLoading.vue'
-import { is_login_redirect_loading } from '@/utils/routeGuard'
 
 defineOptions({ inheritAttrs: false })
 

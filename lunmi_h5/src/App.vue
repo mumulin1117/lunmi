@@ -1,6 +1,5 @@
 <template>
   <ApiErrorDialog />
-  <LoginRedirectLoading v-if="is_login_redirect_loading" />
 </template>
 
 <script setup>
@@ -11,8 +10,7 @@ import theme from '@/config/theme.json'
 import { ensure_authenticated_entry, register_route_guard } from '@/utils/routeGuard'
 import { register_ios_safe_area_bridge } from '@/utils/safeArea'
 import ApiErrorDialog from '@/components/ApiErrorDialog.vue'
-import LoginRedirectLoading from '@/components/LoginRedirectLoading.vue'
-import { is_login_redirect_loading } from '@/utils/routeGuard'
+import LunmiLoadingOverlay from '@/components/LunmiLoadingOverlay.vue'
 import MainTabBar from '@/components/MainTabBar.vue'
 import { mount_global_ui } from '@/utils/mountGlobalUi'
 import { register_browser_history_guard } from '@/utils/browserHistoryGuard'
@@ -20,6 +18,7 @@ import { storeGlobal } from '@/stores/store'
 
 const app_context = getCurrentInstance().appContext
 let unmount_main_tab_bar = () => {}
+let unmount_loading = () => {}
 let remove_history_guard = () => {}
 
 onMounted(() => {
@@ -28,10 +27,12 @@ onMounted(() => {
     has_session: () => Boolean(storeGlobal().hasToken)
   })
   unmount_main_tab_bar = mount_global_ui(MainTabBar, app_context)
+  unmount_loading = mount_global_ui(LunmiLoadingOverlay, app_context, { presenter: true }, 'loading')
 })
 onBeforeUnmount(() => {
   remove_history_guard()
   unmount_main_tab_bar()
+  unmount_loading()
 })
 
 let browser_gesture_listeners_added = false
@@ -56,7 +57,9 @@ const configure_h5_runtime = () => {
 onLaunch(() => {
   configure_h5_runtime()
   register_route_guard()
-  ensure_authenticated_entry()
+  if (typeof window === 'undefined' || window.LunmiNativeConfiguration?.APP_HOST_ACCOUNT_ENTRY !== '1') {
+    ensure_authenticated_entry()
+  }
 })
 
 onShow(() => { sync_ios_purchase_session() })
