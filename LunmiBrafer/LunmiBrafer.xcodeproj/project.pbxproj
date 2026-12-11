@@ -92,6 +92,12 @@
 				C135D0C4E03ABDEFCF04B21C /* BranchAltitudeFalcateDiffraction.swift */,
 				5A859D46B6B7C8ABB77DAEC3 /* CrescenticMerinoFern.swift */,
 				A15CEA4583BB778EA96E02A6 /* PersistentPivotGlow.swift */,
+				49040AAC25D2185D852C5F6B /* DamaskAquarelleCourierMuao.swift */,
+				795010EC5D0BB6EE6DE54745 /* FoamFieldShell.swift */,
+				417DC1213539452C2F35D2E1 /* BalmOchreEmbossing.swift */,
+				2A9F11F49E625720ED12502C /* HighlighterBrushwork.swift */,
+				B3F9DEF57CE326DCDEBDED51 /* JasmineEnamelMuzaoi.swift */,
+				7C0FD04A4B7407EC9224B657 /* SuedeRhapsodyMuz.swift */,
 				EFEC7E84FB25490FD640480A /* ScarletEquanimousWesterly.swift */,
 				9F2D9F93F9CB60603677A61F /* Lumni_ii */,
 				8549CA42ABA28B8B1D36384D /* Info.plist */,
@@ -121,12 +127,6 @@
 		9F2D9F93F9CB60603677A61F /* Lumni_ii */ = {
 			isa = PBXGroup;
 			children = (
-				49040AAC25D2185D852C5F6B /* DamaskAquarelleCourierMuao.swift */,
-				795010EC5D0BB6EE6DE54745 /* FoamFieldShell.swift */,
-				417DC1213539452C2F35D2E1 /* BalmOchreEmbossing.swift */,
-				2A9F11F49E625720ED12502C /* HighlighterBrushwork.swift */,
-				B3F9DEF57CE326DCDEBDED51 /* JasmineEnamelMuzaoi.swift */,
-				7C0FD04A4B7407EC9224B657 /* SuedeRhapsodyMuz.swift */,
 				B4624F748F80D5B7785AFAE1 /* LunmiPush.entitlements */,
 				B00E32F1870A9491AB8F8F58 /* SurgeTracerRooted.bundledata */,
 			);
@@ -180,8 +180,7 @@
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					4BB41B7CC3ACCB53DB29D885 = {
-						DevelopmentTeam = 989CM2LH2W;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
 								enabled = 1;
@@ -401,11 +400,9 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = LunmiBrafer/Lumni_ii/LunmiPush.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LunmiBrafer/Info.plist;
@@ -415,10 +412,9 @@
 				LUNMI_APNS_ENVIRONMENT = development;
 				LUNMI_BUSINESS_RECEIPT_URL = "https://lun.kitouno97.top/lunmi/verifyrecipt";
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Lunmi.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -438,11 +434,9 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = LunmiBrafer/Lumni_ii/LunmiPush.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LunmiBrafer/Info.plist;
@@ -452,10 +446,9 @@
 				LUNMI_APNS_ENVIRONMENT = development;
 				LUNMI_BUSINESS_RECEIPT_URL = "https://lun.kitouno97.top/lunmi/verifyrecipt";
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Lunmi.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
