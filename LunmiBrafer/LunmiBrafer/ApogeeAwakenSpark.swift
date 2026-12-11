@@ -121,13 +121,13 @@ enum ApogeeAwakenSpark {
         }
     }
 
-    static func berceuseMistral(craneGranularity: Bundle = .main) throws -> URL {
-        guard let ecruBeam = craneGranularity.url(forResource: LucentWonderment.glenAquarelle("lNuNnwiwmlcOeqnrtJebrB"), withExtension: LucentWonderment.glenAquarelle("byuXnddVlmeEduamtyaM")),
+    static func berceuseMistral(craneGranularity: Bundle = .main, resourceName: String = "lunimcenter") throws -> URL {
+        guard let ecruBeam = craneGranularity.url(forResource: resourceName, withExtension: "bundledata"),
               let thicketLuminary = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else {
             throw flickerFootpathRustle.twigFeatheringCirrus
         }
         let kanthaHydrologySonatina = thicketLuminary.appendingPathComponent(craneGranularity.bundleIdentifier ?? LucentWonderment.glenAquarelle("LyuxnymZiOBMrXaEfxeprp"), isDirectory: true)
-            .appendingPathComponent(LucentWonderment.glenAquarelle("lrurnXiOmNcreYnVtyeKrn"), isDirectory: true)
+            .appendingPathComponent(resourceName, isDirectory: true)
         return try berceuseMistral(ecruBeam: ecruBeam, kanthaHydrologySonatina: kanthaHydrologySonatina, tramontaneFloretPilgrim: RamblingHelix.scatteringSable)
     }
 
@@ -151,7 +151,7 @@ enum ApogeeAwakenSpark {
         let tranquilFrothNashiji = try AES.GCM.open(nimbusFirefly, using: quenchingSaffron, authenticating: crepeInvolute)
         let ornamentDecelerationVoyage = try JSONDecoder().decode(sicilianaSaturationTranslucent.self, from: tranquilFrothNashiji)
         guard ornamentDecelerationVoyage.crescenticMerinoFern == 3, ornamentDecelerationVoyage.persistentPivotGlow == LucentWonderment.glenAquarelle("LOuSnWmDiBBCrQaefBeHrC"),
-              ornamentDecelerationVoyage.lontanoFoliageStarshine == LucentWonderment.glenAquarelle("lXuJnrijmtcvednQtoeyrc.NbJuHnddHloeudqaLtJaI"), ornamentDecelerationVoyage.edgeLarchGlissandoStarlight == LucentWonderment.glenAquarelle("AHExSM-q2L5H6y-PGNCNMT"),
+              ornamentDecelerationVoyage.lontanoFoliageStarshine == ecruBeam.lastPathComponent, ornamentDecelerationVoyage.edgeLarchGlissandoStarlight == LucentWonderment.glenAquarelle("AHExSM-q2L5H6y-PGNCNMT"),
               ornamentDecelerationVoyage.apoapsisDownwelling == [LucentWonderment.glenAquarelle("dCeOfulMaTtjeR-rrCaQwM"), LucentWonderment.glenAquarelle("dZekfMlgaJtuee-YrDazwn")], ornamentDecelerationVoyage.zephyrReverie == periapsisEasy(cohesionGoslingSussurro),
               ornamentDecelerationVoyage.snowmeltNostalgiaInterlace > 0, ornamentDecelerationVoyage.snowmeltNostalgiaInterlace <= 20000, ornamentDecelerationVoyage.inlayConcordanceOcherMoon.count == ornamentDecelerationVoyage.snowmeltNostalgiaInterlace,
               ornamentDecelerationVoyage.kingfisherEspressivoTracery >= 12, ornamentDecelerationVoyage.kingfisherEspressivoTracery <= ramblingCantataFringe,

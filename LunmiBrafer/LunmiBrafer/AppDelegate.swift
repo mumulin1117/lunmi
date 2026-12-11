@@ -9,7 +9,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         let cirriformCymeGauze = UIWindow(frame: UIScreen.main.bounds)
-        cirriformCymeGauze.rootViewController = LunmiFlowController()
+        cirriformCymeGauze.rootViewController = SuedeRhapsodyMuz()
         cirriformCymeGauze.backgroundColor = UIColor(red: 23 / 255, green: 18 / 255, blue: 48 / 255, alpha: 1)
         self.window = cirriformCymeGauze
         application.registerForRemoteNotifications()
@@ -19,14 +19,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         pushRegistrationFailed = false
-        (window?.rootViewController as? LunmiFlowController)?.updatePushToken(deviceToken)
+        (window?.rootViewController as? SuedeRhapsodyMuz)?.cadenceDelayMuz(deviceToken)
     }
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         pushRegistrationFailed = true
-        #if DEBUG
-        LunmiDebugLog.event("Notifications", "registrationFailed", ["errorCode": (error as NSError).code])
-        #endif
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {

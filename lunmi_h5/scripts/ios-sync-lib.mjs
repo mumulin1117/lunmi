@@ -4,11 +4,12 @@ import path from 'node:path'
 
 export const source_directories = ['src', 'static', 'scripts']
 export const source_files = ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'vite.config.js', 'index.html']
+export const registration_directory = 'SurgeTracerRooted'
 
-export const files_under = async (directory) => {
+export const files_under = async (directory, excluded_root_entries = []) => {
   const entries = await readdir(directory, { withFileTypes: true })
   const files = await Promise.all(entries.sort((a, b) => a.name.localeCompare(b.name)).map(async (entry) => {
-    if (entry.name === '.DS_Store') return []
+    if (entry.name === '.DS_Store' || excluded_root_entries.includes(entry.name)) return []
     const filename = path.join(directory, entry.name)
     if (entry.isSymbolicLink()) throw new Error('Resource symlinks are not supported: ' + filename)
     return entry.isDirectory() ? files_under(filename) : entry.isFile() ? [filename] : []
@@ -16,9 +17,9 @@ export const files_under = async (directory) => {
   return files.flat()
 }
 
-export const directory_fingerprint = async (directory) => {
+export const directory_fingerprint = async (directory, excluded_root_entries = []) => {
   const hash = createHash('sha256')
-  const files = await files_under(directory)
+  const files = await files_under(directory, excluded_root_entries)
   for (const filename of files) {
     hash.update(path.relative(directory, filename).split(path.sep).join('/'))
     hash.update('\0')

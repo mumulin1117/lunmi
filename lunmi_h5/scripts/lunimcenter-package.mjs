@@ -76,7 +76,7 @@ const open = (box, key, aad) => {
 
 // Both the manifest and double-compressed payload are authenticated sections of
 // one file. Only the small version/length header is stored in plaintext.
-const open_package = (archive, key) => {
+const open_package = (archive, key, archive_name) => {
   if (key.length !== 32 || archive.length < 68 || archive.length > maximum_size
     || !archive.subarray(0, 8).equals(envelope_magic)) throw new Error('Invalid lunimcenter package header.')
   const manifest_size = archive.readUInt32LE(8)
@@ -84,7 +84,7 @@ const open_package = (archive, key) => {
     || 12 + manifest_size + 28 > archive.length) throw new Error('Invalid encrypted manifest size.')
   const manifest = JSON.parse(open(archive.subarray(12, 12 + manifest_size), key, archive.subarray(0, 12)).toString('utf8'))
   const encrypted_payload = archive.subarray(12 + manifest_size)
-  if (manifest?.version !== 3 || manifest.project !== 'LunmiBrafer' || manifest.archiveName !== PACKAGE_NAME
+  if (manifest?.version !== 3 || manifest.project !== 'LunmiBrafer' || manifest.archiveName !== archive_name
     || manifest.keyID !== key_id(key) || manifest.encryption !== 'AES-256-GCM'
     || JSON.stringify(manifest.compression) !== '["deflate-raw","deflate-raw"]'
     || manifest.fileCount < 1 || manifest.fileCount > maximum_files
@@ -96,12 +96,12 @@ const open_package = (archive, key) => {
   return { manifest: { ...manifest, archiveSHA256: sha256(archive) }, encrypted_payload }
 }
 
-export const read_package_manifest = (archive, key) => open_package(archive, key).manifest
+export const read_package_manifest = (archive, key, archive_name = PACKAGE_NAME) => open_package(archive, key, archive_name).manifest
 
 // --check also decodes both compression layers and checks every file; the
 // embedded source fingerprint alone is not considered sufficient.
-export const unpack_package = (archive, key) => {
-  const { manifest, encrypted_payload } = open_package(archive, key)
+export const unpack_package = (archive, key, archive_name = PACKAGE_NAME) => {
+  const { manifest, encrypted_payload } = open_package(archive, key, archive_name)
   const compressed = open(encrypted_payload, key, payload_aad)
   const inner = inflateRawSync(compressed, { maxOutputLength: manifest.innerSize })
   const payload = inflateRawSync(inner, { maxOutputLength: manifest.payloadSize })
@@ -135,17 +135,20 @@ export const unpack_package = (archive, key) => {
   return { manifest, files }
 }
 
-export const check_package = async ({ destination, key, source_sha256 }) => {
+export const check_package = async ({ destination, key, source_sha256, content_sha256, archive_name = PACKAGE_NAME }) => {
   try {
-    const { manifest } = unpack_package(await readFile(destination), key)
+    const { manifest } = unpack_package(await readFile(destination), key, archive_name)
     if (manifest.sourceSHA256 !== source_sha256) return null
+    if (content_sha256 && manifest.contentSHA256 !== content_sha256) return null
     return manifest
   } catch { return null }
 }
 
-export const package_web_bundle = async ({ source, destination, source_sha256, key }) => {
+export const package_web_bundle = async ({
+  source, destination, source_sha256, key, content_sha256, archive_name = PACKAGE_NAME, excluded_root_entries = []
+}) => {
   if (key.length !== 32) throw new Error('The packaging key must contain exactly 32 random bytes.')
-  const names = await files_under(source)
+  const names = await files_under(source, excluded_root_entries)
   if (names.length < 1 || names.length > maximum_files) throw new Error('Invalid resource file count.')
   const files = []
   const parts = [payload_magic, Buffer.alloc(4)]
@@ -171,14 +174,16 @@ export const package_web_bundle = async ({ source, destination, source_sha256, k
   }
   const entry = files.find(file => file.path === 'index.html')
   if (!entry?.data.length) throw new Error('The H5 entry file is empty or missing.')
+  const fingerprint = content_digest(files)
+  if (content_sha256 && fingerprint !== content_sha256) throw new Error('H5 files changed during packaging. Run sync again.')
   const payload = Buffer.concat(parts)
   const inner = deflateRawSync(payload, { level: 9 })
   const compressed = deflateRawSync(inner, { level: 9 })
   const encrypted_payload = seal(compressed, key, payload_aad)
   const manifest = {
-    version: 3, project: 'LunmiBrafer', archiveName: PACKAGE_NAME,
+    version: 3, project: 'LunmiBrafer', archiveName: archive_name,
     encryption: 'AES-256-GCM', compression: ['deflate-raw', 'deflate-raw'], keyID: key_id(key),
-    sourceSHA256: source_sha256, contentSHA256: content_digest(files),
+    sourceSHA256: source_sha256, contentSHA256: fingerprint,
     entrySHA256: sha256(entry.data), ciphertextSHA256: sha256(encrypted_payload), payloadSHA256: sha256(payload),
     payloadSize: payload.length, innerSize: inner.length, fileCount: files.length,
     files: files.map(({ data: _data, ...metadata }) => metadata), generatedAt: new Date().toISOString()
@@ -190,7 +195,7 @@ export const package_web_bundle = async ({ source, destination, source_sha256, k
   if (metadata.length + 28 > maximum_manifest_size) throw new Error('Resource manifest exceeds the package size limit.')
   const archive = Buffer.concat([header, seal(metadata, key, header), encrypted_payload])
   // A round trip is required before replacing the previous usable package.
-  const verified = unpack_package(archive, key).manifest
+  const verified = unpack_package(archive, key, archive_name).manifest
   await mkdir(path.dirname(destination), { recursive: true })
   const staging = destination + '.staging-' + process.pid
   await rm(staging, { recursive: true, force: true })

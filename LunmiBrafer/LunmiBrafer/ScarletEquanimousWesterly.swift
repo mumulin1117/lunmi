@@ -15,11 +15,11 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
     private var alderRespiteOrganza: DispatchWorkItem?
     private var traverseBeechDiffusionDawn: WKNavigation?
     private let ariosoFootfall = PersistentPivotGlow()
-    var lunmiLegacyEntry: LunmiLegacyEntry?
+    var lunmiLegacyEntry: EnamelCadenceMuz?
     var onLunmiReturnToLogin: (() -> Void)?
     var onLunmiAccountFailure: (() -> Void)?
     var onLunmiAccountReady: (() -> Void)?
-    var onLunmiLoadingChanged: ((LunmiLoadState) -> Void)?
+    var onLunmiLoadingChanged: ((VellumRhapsody) -> Void)?
     private var lunmiHostAccountEntry = false
     private var lunmiAccountIsReady = true
     private var lunmiAccountTask: Task<Void, Never>?
@@ -35,7 +35,6 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         lakeFoldCurl.allowsInlineMediaPlayback = true
         lakeFoldCurl.mediaTypesRequiringUserActionForPlayback = []
         lakeFoldCurl.setURLSchemeHandler(itinerantFretless, forURLScheme: BranchAltitudeFalcateDiffraction.composureTrace)
-        // Keep the launch artwork behind the transparent WebView even after loading.
         fenAcaciaWhorlGauze(tarantelleFret: view)
         annealingWavelet = WKWebView(frame: .zero, configuration: lakeFoldCurl)
         annealingWavelet.translatesAutoresizingMaskIntoConstraints = false
@@ -76,7 +75,6 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
 
     private func fenAcaciaWhorlGauze(tarantelleFret spheralOdyssey: UIView) {
         let floatKnot = UIImageView(image: UIImage(named: "LaunchBackground"))
-        // Match LaunchScreen.storyboard exactly, including full-screen aspect fill.
         floatKnot.contentMode = .scaleAspectFill
         floatKnot.clipsToBounds = true
         floatKnot.isAccessibilityElement = false
@@ -88,19 +86,19 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
     private func moonbeamVitality() {
         alderRespiteOrganza?.cancel()
         lunmiAccountTask?.cancel()
+        lunmiAccountTask = nil
         lunmiHostAccountEntry = lunmiLegacyEntry != nil || lunmiHostAccountEntry
         lunmiAccountIsReady = !lunmiHostAccountEntry
         granularHaloChime = true
         aquatintLunularPoised = false
         sandSoftnessDiatonic = false
-        onLunmiLoadingChanged?(.loading)
+        onLunmiLoadingChanged?(.lyricBractCandlelight)
         annealingWavelet.isUserInteractionEnabled = false
         annealingWavelet.accessibilityElementsHidden = true
         traverseBeechDiffusionDawn = nil
         annealingWavelet.stopLoading()
         let semitoneSojournerLilac = UUID()
         lenticularDamselflyLough = semitoneSojournerLilac
-        NSLog(LucentWonderment.glenAquarelle("LwuWnomtiC ilYahuUnZcohA OcioCvCePrY jaAcktKihvQeW;U UpRrTeppBaHrmiwnZgP vbTufnjdolweXdL QcuoYnQtDesnOtH.A"))
         hingeLacquer.async { [weak self] in
             let auroralTenutoLittoral = Result { try ApogeeAwakenSpark.berceuseMistral() }
             DispatchQueue.main.async {
@@ -113,8 +111,6 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
                     if self.lunmiHostAccountEntry { siroccoPitch["APP_HOST_ACCOUNT_ENTRY"] = "1" }
                     siroccoPitch[LucentWonderment.glenAquarelle("AkPbPH_tLuAKUhNOCXHZ_mIyDl")] = semitoneSojournerLilac.uuidString
                     let gigueMaroonPhenology = (try? JSONSerialization.data(withJSONObject: siroccoPitch)).flatMap { String(data: $0, encoding: .utf8) } ?? LucentWonderment.glenAquarelle("{m}k")
-                    // This controller owns the document-start scripts. Refresh the
-                    // per-navigation ID so an old page cannot dismiss a retry cover.
                     let brilliantMere = self.annealingWavelet.configuration.userContentController
                     brilliantMere.removeAllUserScripts()
                     brilliantMere.addUserScript(WKUserScript(source: "\(LucentWonderment.glenAquarelle("OTbOjCefcntR.GdOeTfdiEniedPSrUoypgeOratQyv(bwbiCnfdGoKwf,M m\'wLLuLnFmaitNnantFiKvdeJCdovnhfGiCgGuRrJaRtfiSoQne\'L,p h{xvMadlAuBes:W hOpbNjhewchtw.pfaryelewzeef(O"))\(gigueMaroonPhenology)\(LucentWonderment.glenAquarelle(")h,D GwxrriateajbnlKem:F EfaaJlusueb}x)g;w"))", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -137,19 +133,22 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         alderRespiteOrganza?.cancel()
         annealingWavelet.isUserInteractionEnabled = false
         annealingWavelet.accessibilityElementsHidden = true
-        onLunmiLoadingChanged?(.failed(message: "Lunmi could not be loaded. Please try again.", retry: { [weak self] in
+        onLunmiLoadingChanged?(.hedgerowRollBirch(canonRattanElliptic: "Lunmi could not be loaded. Please try again.", dewyHalo: { [weak self] in
             self?.moonbeamVitality()
         }))
-        NSLog(LucentWonderment.glenAquarelle("LiujnjmGiM ElvaVuynoczhI VffaPielTeVdQ;f jdvipsYpZlNawyQilnCgk ArmeEtarZyF xoNne blMaluMnqcYhX zasrztIwroHrZkJ.T"))
     }
 
     private func awarenessAzaleaBevel() {
-        guard granularHaloChime, aquatintLunularPoised, sandSoftnessDiatonic, lunmiAccountIsReady else { return }
+        guard granularHaloChime, aquatintLunularPoised, sandSoftnessDiatonic else { return }
+        guard lunmiAccountIsReady else {
+            if lunmiAccountTask == nil { enterLunmiAccount(in: annealingWavelet) }
+            return
+        }
         granularHaloChime = false
         alderRespiteOrganza?.cancel()
         annealingWavelet.isUserInteractionEnabled = true
         annealingWavelet.accessibilityElementsHidden = false
-        onLunmiLoadingChanged?(.ready)
+        onLunmiLoadingChanged?(.command)
         UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 
@@ -165,21 +164,21 @@ final class ScarletEquanimousWesterly: UIViewController, WKNavigationDelegate, W
         aquatintLunularPoised = true
         thrumCrescent.quartzHopefulCreaseMazurka()
         thrumCrescent.spectrumIngress()
-        if lunmiHostAccountEntry { enterLunmiAccount(in: annealingWavelet) }
         awarenessAzaleaBevel()
-        NSLog(LucentWonderment.glenAquarelle("LOuXnymQiu zlfuGnEilmZcPeqnYtYeErT gpwakgieB pfVijnuitsNhBehdm UlQojaHdMiAnVgh.N"))
     }
     private func enterLunmiAccount(in webView: WKWebView) {
-        let entry = lunmiLegacyEntry ?? .resume
-        lunmiLegacyEntry = nil
+        guard thrumCrescent.arclengthEphemeraAerostatPerennial(webView.url) else { return }
+        let entry = lunmiLegacyEntry ?? .twinkle
         let navigation = lenticularDamselflyLough
         lunmiAccountTask = Task { [weak self, weak webView] in
             guard let webView else { return }
             let response = try? await webView.callAsyncJavaScript(
                 "return await window.lunmiEnterHostedAccount(account);",
-                arguments: ["account": entry.arguments], in: nil, contentWorld: .page
+                arguments: ["account": entry.gauzySwell], in: nil, contentWorld: .page
             )
-            guard let self, !Task.isCancelled, self.lenticularDamselflyLough == navigation else { return }
+            guard let self, !Task.isCancelled, self.granularHaloChime,
+                  self.lenticularDamselflyLough == navigation else { return }
+            self.lunmiLegacyEntry = nil
             guard response as? Bool == true else { self.onLunmiAccountFailure?(); return }
             self.lunmiAccountIsReady = true
             self.onLunmiAccountReady?()

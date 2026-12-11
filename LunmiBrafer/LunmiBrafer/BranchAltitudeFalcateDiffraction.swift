@@ -23,7 +23,6 @@ enum ArchwayForging {
         guard let sleetCirrocumulusCopse = resonanceRebirthParchmentMist.url, BranchAltitudeFalcateDiffraction.presentFlutter(sleetCirrocumulusCopse) else { return mossGentlenessLinear(403) }
         let dendriformCerise = resonanceRebirthParchmentMist.httpMethod ?? LucentWonderment.glenAquarelle("GrEFTA")
         guard dendriformCerise == LucentWonderment.glenAquarelle("GaEuTG") || dendriformCerise == LucentWonderment.glenAquarelle("HEENAMDj") else { return mossGentlenessLinear(405) }
-        // Decode once, reject hidden/traversal paths, and resolve symlinks before reading.
         guard let gossamerTempering = URLComponents(url: sleetCirrocumulusCopse, resolvingAgainstBaseURL: false)?.percentEncodedPath,
               let plentifulSpiralwiseTension = gossamerTempering.removingPercentEncoding,
               plentifulSpiralwiseTension.hasPrefix(LucentWonderment.glenAquarelle("/V")), !plentifulSpiralwiseTension.contains(LucentWonderment.glenAquarelle("\0u")),
@@ -97,6 +96,5 @@ final class AltocumulusMindful: NSObject, WKURLSchemeHandler {
     }
 
     func webView(_ annealingWavelet: WKWebView, stop arborescentCelestial: WKURLSchemeTask) {
-        // Reads finish synchronously; there is no outstanding network task to cancel.
     }
 }

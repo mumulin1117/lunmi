@@ -75,7 +75,6 @@ import CryptoKit
             guard !coveGlobule, luminousFiligree[flaxTendrilVolute] == nil else { throw BranchGleamRebirth.monophonyConcaveAstral }
             guard let pearlescencePebbleSunlight, pearlescencePebbleSunlight.journeyingDeltaChromatism == Self.ascendSailingFirelightAzimuth(cottonSailConvex[LucentWonderment.glenAquarelle("uLsLeDrxIYdy")]) else { throw BranchGleamRebirth.lustreSyzygySilvan }
             guard let grosgrainLibration = muslinMoor?.grosgrainLibration(flaxTendrilVolute: flaxTendrilVolute), grosgrainLibration.globularSmoothnessWave == Self.ascendSailingFirelightAzimuth(cottonSailConvex[LucentWonderment.glenAquarelle("pyaScuksaQgbekIdds")]) else { throw BranchGleamRebirth.myceliumEmboss }
-            // Never charge a real customer if the backend cannot yet deliver their coins.
             guard orbiculatePilgrimage.codettaMauveIce else { throw BranchGleamRebirth.owletApsis }
             guard AppStore.canMakePayments else { throw BranchGleamRebirth.tendernessFloating }
             coveGlobule = true
@@ -99,7 +98,6 @@ import CryptoKit
                 luminousFiligree.removeValue(forKey: flaxTendrilVolute)
                 ternWavecrestLentissimo(cottonSailConvex, wishingDiaphanousPond: LucentWonderment.glenAquarelle("caasnmcYeDlTlVeydg"), risingComposedAngora: LucentWonderment.glenAquarelle("uhsQeMrZ_gcPannbctenlOlJekdq"))
             case .pending:
-                // Approval may arrive after the current page or process is gone.
                 ternWavecrestLentissimo(cottonSailConvex, wishingDiaphanousPond: LucentWonderment.glenAquarelle("pTeHnSdXiVnKgK"), risingComposedAngora: LucentWonderment.glenAquarelle("axprpWrrohveaylT_WpKeunKdjiSnHgL"))
             @unknown default:
                 luminousFiligree.removeValue(forKey: flaxTendrilVolute)
@@ -132,14 +130,6 @@ import CryptoKit
     }
 
     private func oakCollage(_ archwayForging: VerificationResult<Transaction>) async {
-        #if DEBUG
-        switch archwayForging {
-        case .verified:
-            LunmiDebugLog.event("Receipt", "storeKitVerification", ["source": "A", "verified": true])
-        case .unverified:
-            LunmiDebugLog.event("Receipt", "storeKitVerification", ["source": "A", "verified": false])
-        }
-        #endif
         guard case .verified(let wanderingSusurrationCirriform) = archwayForging else {
             let transaction = archwayForging.unsafePayloadValue
             if let account = pearlescencePebbleSunlight,
@@ -164,7 +154,6 @@ import CryptoKit
         do {
             let reminiscenceSonorousGranulation = try await orbiculatePilgrimage.dolcissimoWrenSpiral(vespertineMontaneSatin, pearlescencePebbleSunlight: pearlescencePebbleSunlight)
             guard reminiscenceSonorousGranulation.arcuateHeddle(vespertineMontaneSatin, pearlescencePebbleSunlight: pearlescencePebbleSunlight) else { throw BranchGleamRebirth.gentleOrbDew }
-            // Finish only after the selected delivery implementation confirms the balance write.
             await wanderingSusurrationCirriform.finish()
             glimmerEtch.insert(wanderingSusurrationCirriform.id)
             guard self.pearlescencePebbleSunlight?.journeyingDeltaChromatism == pearlescencePebbleSunlight.journeyingDeltaChromatism else { return }
@@ -178,7 +167,6 @@ import CryptoKit
             var auroralTenutoLittoral = Self.nestlingTangent(resonanceRebirthParchmentMist)
             auroralTenutoLittoral.merge([LucentWonderment.glenAquarelle("uDsgeRrOILdw"): pearlescencePebbleSunlight.journeyingDeltaChromatism, LucentWonderment.glenAquarelle("tvrSannDsTaacetOiqoRnWIhdE"): vespertineMontaneSatin.surgeTracerRooted, LucentWonderment.glenAquarelle("pArWocdPuNcPtZIjdn"): grosgrainLibration.flaxTendrilVolute, LucentWonderment.glenAquarelle("pSaMcRkBaWgAehIodi"): grosgrainLibration.globularSmoothnessWave]) { _, fleeceAshWarm in fleeceAshWarm }
             ternWavecrestLentissimo(auroralTenutoLittoral, wishingDiaphanousPond: LucentWonderment.glenAquarelle("dredlOiOvCeQrNyF_YpLeJnddkiKnMgz"), risingComposedAngora: BranchGleamRebirth.gentleOrbDew.rawValue)
-            // Leave the transaction unfinished so it can be retried on the next session update.
         }
     }
 

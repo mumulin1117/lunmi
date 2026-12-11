@@ -10,25 +10,26 @@ LunmiBrafer iOS 工程
 目录
   LunmiBrafer/                 原生代码、资源和英文/日文本地化
   LunmiBrafer/Assets.xcassets   用户提供的启动图、App Icon
-  LunmiBrafer/lunimcenter.bundledata  自动生成的单文件加密 H5 资源包
+  LunmiBrafer/lunimcenter.bundledata  自动生成的主业务 H5 资源包
+  LunmiBrafer/Lumni_ii/SurgeTracerRooted.bundledata  自动生成的登录注册 H5 资源包
   LunmiBrafer.xcodeproj/       标准 Xcode 工程，无外部脚本构建阶段
 
 资源同步
-  H5 源码位于 ../lunmi_h5，不要直接编辑生成的 lunimcenter.bundledata。
+  主业务 H5 位于 ../lunmi_h5，登录注册 H5 位于 ../SurgeTracerRooted。修改源文件后重新生成对应资源包。
   修改 H5 后执行 pnpm sync:ios，再执行 pnpm check:ios-sync。
-  pnpm build:h5 自动同步 iOS；pnpm watch:ios 在持续编辑时监听并同步。
+  pnpm build:h5 自动同步两个资源包；pnpm watch:ios 持续监听两套 H5 并同步。
   iOS 工程已删除 scripts 文件夹及所有脚本构建阶段；Xcode 通过 Copy Bundle Resources 直接嵌入资源包，直接读取已保存的 Info.plist。
   发送给其他 Mac 时，完整复制 LunmiBrafer 文件夹即可；只运行已有版本不要求安装 Node.js、pnpm 或 H5 依赖。
   H5 开发工具仅保留在 ../lunmi_h5/scripts；同步和校验在开发端完成，Xcode 不再检查或重新编译 H5 源码。
   pnpm sync:ios 同时将原生 Swift API 地址对应的 HTTP 例外更新到 Info.plist；pnpm check:ios-sync 校验资源和系统配置。
   交付或构建前必须先完成上述同步；持续编辑时使用 pnpm watch:ios 自动更新资源包。
   缺失的资源包会使 Xcode 复制失败；包的认证、解密和逐文件校验继续在同步时与 App 启动时执行。
-  生产资源归档后执行两层 raw DEFLATE 压缩，再使用 AES-256-GCM 加密，文件名为 lunimcenter.bundledata。
+  每套生产资源归档后执行两层 raw DEFLATE 压缩，再使用 AES-256-GCM 加密。
   密钥由 32 个随机字节生成，Base64 编码长度 44 位，声明在 ApogeeAwakenSpark.swift 的 RamblingHelix 中；同步脚本自动定位唯一的密钥声明，不依赖 Swift 文件名，不要输出密钥。
   校验清单包含版本、源码、密文、入口和逐文件 SHA-256，单独认证加密后嵌入同一资源包；工程与 IPA 无独立 manifest.json。
   check:ios-sync 会读取包内清单，解密、解压并核对全部内容。
   构建失败时保留上次完整压缩包；密钥和压缩包必须一起保存，修改密钥后重新同步并构建。
-  Xcode 工程直接引用并嵌入单个 lunimcenter.bundledata，不分发明文 H5 资源目录。
+  Xcode 直接嵌入两个 .bundledata 文件。App 校验并解包到各自的缓存目录，再加载对应入口。
   同步后需要重新构建、安装 App，已运行的安装包不会自动热更新。
   初次开发需要在 H5 目录执行 pnpm install --frozen-lockfile。
   Xcode 的运行、归档和 IPA 导出不再调用 Node、Shell 或 Swift 开发工具；H5 同步工具无需随 iOS 工程交付。

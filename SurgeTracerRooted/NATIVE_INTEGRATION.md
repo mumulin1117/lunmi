@@ -22,7 +22,7 @@
 
 ## 第一步：嵌入并加载入口
 
-将交付包完整放入 App 资源目录，保留 `index.html`、`assets/`、`config/` 的相对位置，使用一个 WebView 加载本地 `file://` 入口，无需本地 HTTP 服务。iOS 使用 `WKWebView.loadFileURL`，读取范围设为交付包目录。
+将交付文件更新到仓库的 `SurgeTracerRooted/`，保留 `index.html`、`assets/`、`config/` 的相对位置。在 `lunmi_h5/` 执行 `pnpm sync:ios` 和 `pnpm check:ios-sync`。iOS 从 `SurgeTracerRooted.bundledata` 解包，通过 `WKWebView.loadFileURL` 加载本地入口，读取范围为当前包解压后的目录。
 
 ```text
 index.html?appId=项目ID&appVersion=应用版本&deviceId=稳定设备号#/

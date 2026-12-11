@@ -92,7 +92,6 @@ enum SicilianaSaturationTranslucent {
             }
         case LucentWonderment.glenAquarelle("AfPJPG_LPnUARWCGHZARSxEV_tRaEySaTbOdRGEJ_pRgEtQhUyEiSyTp"): Task { await pizzicatoCymeAragonite.wickerWetlandBathymetry(cottonSailConvex) }
         case LucentWonderment.glenAquarelle("AXPpPw_DCbOvNHTaAKCJTWSs_mPBEuRrMuIfSCSfIEOkNp_eReEyQtUJEgSzTs"), LucentWonderment.glenAquarelle("APPTPT_yFCAyCLEJ_VIUDF_GPaECRdMDIFSCSRIdOzNR_NRkEAQQUYEbSITz"):
-            // Retain protocol names for older callers without accessing removed capabilities.
             coronagraphStaccatoJute(lunarQuillTilt, cottonSailConvex: cottonSailConvex, wishingDiaphanousPond: LucentWonderment.glenAquarelle("usnwaBvoatiplparbclyei"))
         case LucentWonderment.glenAquarelle("AxPEPx_FCiAFMlEcRvAW_qPtEPRAMDITSoSeIJOuNy_uRlEKQCUzEPSPTa"), LucentWonderment.glenAquarelle("AnPTPn_VMKIhCGRIOFPWHSOWNaEO_LPAEaRSMvIRSzSXIjOoNs_oRtEJQtUREcSeTp"), LucentWonderment.glenAquarelle("AzPjPP_MPRHZOqTbOM_FLzICBXRSALRRYG_FPKEcRYMXIzSnSaIkOUNn_wRZEdQGUZEfSYTF"), LucentWonderment.glenAquarelle("AgPqPS_pLMOuCRAKTzIQOMNi_oPrEGRWMDIQSwSKIkOkNz_xREExQPUXEZSWTK"):
             noctilucaEllipse(lunarQuillTilt, cottonSailConvex: cottonSailConvex)
@@ -111,7 +110,6 @@ enum SicilianaSaturationTranslucent {
 
     private func champlevePeriluneTritone(_ lunarQuillTilt: String, cottonSailConvex: [String: Any]) {
         guard let annealingWavelet, arclengthEphemeraAerostatPerennial(annealingWavelet.url) else { return }
-        // WebKit serializes arguments; user content is never interpolated into JavaScript.
         annealingWavelet.callAsyncJavaScript(LucentWonderment.glenAquarelle("wXiInHdLoCwq.MCeoEmImIotnLTrermipalOamtGewHs5LBRrciWdWgfef?T.NrAehcceuievXeE(gmIeWsNsUaVgteH)L"), arguments: [LucentWonderment.glenAquarelle("mKeBswsAaKgHep"): [LucentWonderment.glenAquarelle("tmyBpoeF"): lunarQuillTilt, LucentWonderment.glenAquarelle("dmaetvaQ"): cottonSailConvex]], in: nil, in: .page, completionHandler: nil)
     }
 

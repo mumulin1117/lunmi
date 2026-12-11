@@ -154,6 +154,33 @@ test('wrong keys, metadata changes, length-header changes and payload changes ar
   } finally { await rm(root, { recursive: true, force: true }) }
 })
 
+test('registration uses its own archive identity and detects stale web files', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'lunmi-registration-'))
+  try {
+    const source = path.join(root, 'SurgeTracerRooted')
+    const archive_name = 'SurgeTracerRooted.bundledata'
+    const destination = path.join(root, archive_name)
+    const excluded_root_entries = ['NATIVE_INTEGRATION.md']
+    const key = randomBytes(32)
+    await mkdir(source)
+    await writeFile(path.join(source, 'index.html'), '<html>registration</html>')
+    await writeFile(path.join(source, 'NATIVE_INTEGRATION.md'), 'development notes')
+    const { sha256: fingerprint } = await directory_fingerprint(source, excluded_root_entries)
+    const inputs = { source, destination, key, archive_name, excluded_root_entries,
+      source_sha256: fingerprint, content_sha256: fingerprint }
+    await package_web_bundle(inputs)
+    const archive = await readFile(destination)
+    assert.deepEqual(unpack_package(archive, key, archive_name).files.map(file => file.path), ['index.html'])
+    assert.throws(() => unpack_package(archive, key), /metadata/)
+    assert.ok(await check_package(inputs))
+    await writeFile(path.join(source, 'index.html'), '<html>updated registration</html>')
+    const { sha256: updated } = await directory_fingerprint(source, excluded_root_entries)
+    assert.equal(await check_package({ ...inputs, source_sha256: updated, content_sha256: updated }), null)
+    await assert.rejects(package_web_bundle(inputs), /changed during packaging/)
+    assert.deepEqual(await readFile(destination), archive)
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
 test('authenticated traversal paths and oversized decompression metadata are rejected', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'lunmi-path-'))
   try {
